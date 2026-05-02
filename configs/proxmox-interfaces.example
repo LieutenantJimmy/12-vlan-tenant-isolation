@@ -1,0 +1,17 @@
+# Sample /etc/network/interfaces snippet for VLAN-aware bridge
+# Adapt: <NIC>, IP, gateway
+
+auto lo
+iface lo inet loopback
+
+iface <NIC> inet manual
+
+auto vmbr0
+iface vmbr0 inet static
+    address 192.0.2.30/24
+    gateway 192.0.2.1
+    bridge-ports <NIC>
+    bridge-stp off
+    bridge-fd 0
+    bridge-vlan-aware yes
+    bridge-vids 2-4094
